@@ -6,7 +6,7 @@ $(APP).app: $(SRC) Info.plist AppIcon.icns
 	@cp Info.plist $(APP).app/Contents/
 	@cp AppIcon.icns $(APP).app/Contents/Resources/
 	swiftc -O -o $(APP).app/Contents/MacOS/$(APP) $(SRC) \
-		-framework IOBluetooth -framework Cocoa -framework SwiftUI
+		-framework IOBluetooth -framework Cocoa -framework SwiftUI -framework CoreAudio
 	@# Sign the whole bundle ad-hoc so Info.plist binds and TCC can read
 	@# NSBluetoothAlwaysUsageDescription + anchor the permission grant.
 	codesign --force --sign - --identifier com.leonard013.sonyultmenu $(APP).app

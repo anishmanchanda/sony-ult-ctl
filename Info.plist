@@ -16,6 +16,8 @@
     <true/>
     <key>LSMinimumSystemVersion</key>
     <string>13.0</string>
+    <key>NSAudioCaptureUsageDescription</key>
+    <string>Listening modes (Background Music, Cinema) process what your Mac is playing before it reaches your headphones.</string>
     <key>NSBluetoothAlwaysUsageDescription</key>
     <string>Sony ULT Menu connects to your headphones to control ANC, Ambient Sound, and ULT bass modes.</string>
 </dict>
