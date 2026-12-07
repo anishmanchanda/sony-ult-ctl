@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleExecutable</key>
+    <string>SonyBGM</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.anish.sonybgm</string>
+    <key>CFBundleName</key>
+    <string>Background Music</string>
+    <key>CFBundleVersion</key>
+    <string>0.1</string>
+    <key>LSUIElement</key>
+    <true/>
+    <key>LSMinimumSystemVersion</key>
+    <string>14.2</string>
+    <key>NSAudioCaptureUsageDescription</key>
+    <string>Background Music captures what your Mac is playing so it can make it sound like distant speakers in a room.</string>
+</dict>
+</plist>
