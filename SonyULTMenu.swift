@@ -717,7 +717,8 @@ struct Panel: View {
 
             HStack {
                 if !m.listenStatus.isEmpty {
-                    Image(systemName: m.listenError ? "exclamationmark.triangle.fill" : "hifispeaker")
+                    Image(systemName: m.listenError ? "exclamationmark.triangle.fill"
+                          : m.listen == 2 ? "film.fill" : "cup.and.saucer.fill")
                         .font(.system(size: 11))
                         .foregroundStyle(m.listenError ? Color.orange : Color.secondary)
                     Text(m.listenStatus).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1)
