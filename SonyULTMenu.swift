@@ -482,6 +482,17 @@ final class Engine {
         return nil
     }
 
+    /// Calls `cb` on the main queue whenever the default output device changes.
+    /// The aggregate is bound to the output it started on, so without this a
+    /// switch (e.g. headphones → MacBook speakers) leaves the Mac silent: the tap
+    /// still mutes everything while processed audio goes to the old device.
+    func watchOutput(_ cb: @escaping () -> Void) {
+        var addr = AudioObjectPropertyAddress(mSelector: kAudioHardwarePropertyDefaultOutputDevice,
+                                              mScope: kAudioObjectPropertyScopeGlobal,
+                                              mElement: kAudioObjectPropertyElementMain)
+        AudioObjectAddPropertyListenerBlock(AudioObjectID(kAudioObjectSystemObject), &addr, .main) { _, _ in cb() }
+    }
+
     /// Tears everything down; system audio un-mutes as soon as the tap is gone.
     func stop() {
         if agg != kAudioObjectUnknown, let p = proc { AudioDeviceStop(agg, p); AudioDeviceDestroyIOProcID(agg, p) }
@@ -901,7 +912,11 @@ internal class App: NSObject, NSApplicationDelegate {
     // ── Listening mode ──
     func applyListen() {
         guard #available(macOS 14.2, *) else { return }
-        let e = (engineBox as? Engine) ?? { let x = Engine(); engineBox = x; return x }()
+        let e = (engineBox as? Engine) ?? {
+            let x = Engine(); engineBox = x
+            x.watchOutput { [weak self] in self?.outputChanged() }
+            return x
+        }()
         let i = ui.preset
         if i == 0 {
             e.stop()                                   // Standard = untouched system audio
@@ -919,6 +934,15 @@ internal class App: NSObject, NSApplicationDelegate {
         ui.listenError = false
         ui.listenStatus = i == 0 ? "" : "\(presets[i].name) · \(e.outputName)"
         log("listening: \(presets[i].name)")
+    }
+
+    /// Output switched while a mode is on: rebuild on the new device. If that
+    /// fails, applyListen drops back to Standard, which un-mutes the Mac.
+    private func outputChanged() {
+        guard #available(macOS 14.2, *), let e = engineBox as? Engine, e.running else { return }
+        log("listening: output changed, restarting")
+        e.stop()
+        applyListen()
     }
 
     func stopAudio() {
